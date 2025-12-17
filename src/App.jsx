@@ -1,14 +1,17 @@
 import { useState } from "react";
 import "./App.css";
+import Card from "./Card";
+import Gallery from "./Gallery.jsx";
+import { Profile } from "./Gallery.jsx";
 
 function App() {
   const [text, setText] = useState("");
   const [items, setItems] = useState([]);
 
   function addItem() {
-    if (text === '')return 
-      setItems([...items,text])
-      setText('')
+    if (text === "") return;
+    setItems([...items, text]);
+    setText("");
   }
 
   return (
@@ -29,6 +32,8 @@ function App() {
           <li key={index}>{item}</li>
         ))}
       </ul>
+
+      <Card />
     </div>
   );
 }
