@@ -34,6 +34,9 @@ function App() {
       </ul>
 
       <Card />
+      <div>
+        <Profile/>
+      </div>
     </div>
   );
 }
