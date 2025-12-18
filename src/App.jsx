@@ -1,8 +1,33 @@
 import { useState } from "react";
 import "./App.css";
 import Card from "./Card";
-import Gallery from "./Gallery.jsx";
-import { Profile } from "./Gallery.jsx";
+import { getImageUrl } from "./utils.jsx";
+
+function Avatar({ person, size }) {
+  return (
+    <img
+      className="avatar"
+      src={getImageUrl(person)}
+      alt={person.name}
+      width={size}
+      height={size}
+    />
+  );
+}
+
+function Profile() {
+  return (
+    <div>
+      <Avatar
+        size={100}
+        person={{
+          name: "Zohid",
+          imageId: "H455oFdsi",
+        }}
+      />
+    </div>
+  );
+}
 
 function App() {
   const [text, setText] = useState("");
@@ -34,9 +59,7 @@ function App() {
       </ul>
 
       <Card />
-      <div>
-        <Profile/>
-      </div>
+      <Profile />
     </div>
   );
 }
